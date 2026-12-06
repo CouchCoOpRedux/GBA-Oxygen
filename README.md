@@ -100,7 +100,8 @@ Air FAQ). Use the build for your firmware: never the other one.
 `sdprep/index.html` is a web page that sets up an SD card for Oxygen, entirely in your
 browser (nothing is uploaded). It makes labels from your label images, adds English copies
 of cheat files whose names are in Chinese, and makes the Oxygen kernel for your cart's
-firmware (it carries the Oxygen program for its version). Chrome or Edge on a computer write straight
+firmware (it carries the Oxygen program for its version). Its source is `sdprep/app.html`;
+`python3 sdprep/build.py oxygen.gba "beta 1"` rebuilds `index.html` for a new Oxygen release. Chrome or Edge on a computer write straight
 to the card; other browsers give you a zip to unzip onto it.
 
 ## Building
