@@ -72,18 +72,22 @@ come next.
 
 ## Installing
 
-Check your cart's firmware version first: the official menu shows it (Settings / About).
+Not sure which firmware your cart has? Open your SD card in the SD prep page (below): it
+reads the kernel file on the card and tells you.
 
-**Firmware 5 (kernel 1.06):** download `ezairkernel.bin` from Releases. It's Oxygen linked
-with EZ-Flash's published `image.bin`, ready to flash. (Not yet tried on a firmware 5 cart.)
+**Firmware 5 (kernel 1.06):** download `oxygen-beta1-firmware5-ezairkernel.bin` from
+Releases and rename it to `ezairkernel.bin`. It's Oxygen linked with EZ-Flash's published
+`image.bin`, ready to flash. (Not yet tried on a firmware 5 cart.)
 
-**Firmware 3 (kernel 1.04):** download `oxygen.gba` from Releases and link it with the
-official 1.04 `ezairkernel.bin` you already have:
+**Firmware 3 (kernel 1.04):** make it from the official 1.04 `ezairkernel.bin` you already
+have. The easy way is the SD prep page: on the Card tab, under Your cart, pick firmware 3 and
+press Make ezairkernel.bin. Or download `oxygen-beta1.gba` from Releases and run:
 
-    python3 tools/link_kernel.py oxygen.gba official-ezairkernel.bin ezairkernel.bin
+    python3 tools/link_kernel.py oxygen-beta1.gba official-ezairkernel.bin ezairkernel.bin
 
-That's because the 1.04 file's image half holds the firmware 3 image, which EZ-Flash took
-out of its open-source repository as not theirs to share, so Oxygen can't ship it either.
+Both make the same file. Firmware 3 users make their own because the 1.04 file's image half
+holds the firmware 3 image, which EZ-Flash took out of its open-source repository as not
+theirs to share, so Oxygen can't ship it either.
 
 Then install `ezairkernel.bin` the same way as an official kernel update (see EZ-Flash's
 Air FAQ). Use the build for your firmware: never the other one.
@@ -94,8 +98,9 @@ Air FAQ). Use the build for your firmware: never the other one.
 ## SD card prep
 
 `sdprep/index.html` is a web page that sets up an SD card for Oxygen, entirely in your
-browser (nothing is uploaded). It makes labels from your label images and adds English
-copies of cheat files whose names are in Chinese. Chrome or Edge on a computer write straight
+browser (nothing is uploaded). It makes labels from your label images, adds English copies
+of cheat files whose names are in Chinese, and makes the Oxygen kernel for your cart's
+firmware (it carries the Oxygen program for its version). Chrome or Edge on a computer write straight
 to the card; other browsers give you a zip to unzip onto it.
 
 ## Building
