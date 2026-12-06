@@ -1,0 +1,15 @@
+Oxygen
+Copyright 2026 the Oxygen contributors
+
+This product is a custom menu ("kernel") for the EZ-Flash Air. It is not made by,
+endorsed by or affiliated with EZ-Flash or Nintendo.
+
+It includes software derived from the EZ-Flash Air kernel
+(https://github.com/ezflash-team/air-kernel), licensed under the Apache License 2.0.
+Files derived from it say so at the top: cart.iwram.c, install.c, launch.c, addons.c,
+nes_patch.c, savetypes.c, clock.c, reset.s and patch_stub.s. Each was changed for Oxygen.
+
+It includes FatFs, Copyright (C) 2025 ChaN, under the FatFs license (source/fatfs/ff.h).
+
+The menu font is Silkscreen, Copyright 2001 The Silkscreen Project Authors, under the
+SIL Open Font License 1.1 (tools/Silkscreen-OFL.txt).

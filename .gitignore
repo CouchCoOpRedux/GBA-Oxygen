@@ -1,0 +1,10 @@
+build/
+out/
+*.elf
+*.gba
+*.map
+*.sav
+__pycache__/
+# official kernels you link against stay on your machine
+official-*.bin
+ezairkernel*.bin

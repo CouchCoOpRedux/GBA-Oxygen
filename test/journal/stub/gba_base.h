@@ -1,0 +1,1 @@
+#define EWRAM_BSS
