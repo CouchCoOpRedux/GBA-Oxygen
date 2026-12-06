@@ -72,19 +72,31 @@ come next.
 
 ## Installing
 
-1. Download `oxygen.gba` from Releases (or build it, below).
-2. Get the official `ezairkernel.bin` for your cart's firmware from EZ-Flash. Oxygen
-   borrows its second half (the image region, which also holds EZ-Flash's firmware blob that
-   Oxygen never reads or writes), so that file isn't redistributed here.
-3. Link them:
+Check your cart's firmware version first: the official menu shows it (Settings / About).
 
-       python3 tools/link_kernel.py oxygen.gba official-ezairkernel.bin ezairkernel.bin
+**Firmware 5 (kernel 1.06):** download `ezairkernel.bin` from Releases. It's Oxygen linked
+with EZ-Flash's published `image.bin`, ready to flash. (Not yet tried on a firmware 5 cart.)
 
-4. Install the new `ezairkernel.bin` the same way as an official kernel update (see
-   EZ-Flash's Air FAQ).
+**Firmware 3 (kernel 1.04):** download `oxygen.gba` from Releases and link it with the
+official 1.04 `ezairkernel.bin` you already have:
+
+    python3 tools/link_kernel.py oxygen.gba official-ezairkernel.bin ezairkernel.bin
+
+That's because the 1.04 file's image half holds the firmware 3 image, which EZ-Flash took
+out of its open-source repository as not theirs to share, so Oxygen can't ship it either.
+
+Then install `ezairkernel.bin` the same way as an official kernel update (see EZ-Flash's
+Air FAQ). Use the build for your firmware: never the other one.
 
 **Going back:** run Settings > Official kernel > Prepare first, then install the official
 `ezairkernel.bin`. Your games and saves stay.
+
+## SD card prep
+
+`sdprep/index.html` is a web page that sets up an SD card for Oxygen, entirely in your
+browser (nothing is uploaded). It makes labels from your label images and adds English
+copies of cheat files whose names are in Chinese. Chrome or Edge on a computer write straight
+to the card; other browsers give you a zip to unzip onto it.
 
 ## Building
 
@@ -92,7 +104,8 @@ You need devkitARM with libgba and Python 3 (`tools/setup-toolchain-ubuntu.sh` s
 them up on Ubuntu).
 
     make
-    python3 tools/link_kernel.py oxygen.gba official-ezairkernel.bin ezairkernel.bin
+    python3 tools/link_kernel.py oxygen.gba official-ezairkernel.bin ezairkernel.bin   # firmware 3
+    python3 tools/link_kernel.py oxygen.gba image.bin ezairkernel.bin                  # firmware 5
 
 `make assets` rebuilds `source/assets.c` from `tools/build_assets.py`. Tests are in `test/`.
 
