@@ -123,8 +123,6 @@ them up on Ubuntu).
 | `OxygenUI/boot.txt` | The log |
 | `SAVER/` | Save backups (shared with the official kernel) |
 
-An older `SD:/AIRMENU` folder is renamed to `OxygenUI` at first power-on.
-
 ## Roadmap
 
 - Ports to the SuperCard and SuperChis carts.
